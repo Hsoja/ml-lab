@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pkl
+*.joblib
+# Node
+node_modules/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Data
+*.xlsx

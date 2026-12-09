@@ -36,6 +36,8 @@ def test_invalid_bias():
 
 
 # --- Pruebas estáticas del frontend (MODO A) ---
+import base64
+import hashlib
 import json
 import re
 import shutil
@@ -43,7 +45,7 @@ import subprocess
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 FORBIDDEN = [r"innerHTML", r"outerHTML", r"insertAdjacentHTML", r"\beval\s*\(", r"new Function",
-             r"\bfetch\s*\(", r"XMLHttpRequest", r"WebSocket", r"document\.cookie", r"http://"]
+             r"\bfetch\s*\(", r"XMLHttpRequest", r"WebSocket", r"document\.cookie", r"localStorage", r"sessionStorage", r"http://"]
 
 
 def _frontend_files():
@@ -78,3 +80,15 @@ def test_js_matches_python():
     js = json.loads(out)
     z, p = neuron([0.9, 0.7, 0.2], W, B)
     assert js["z"] == pytest.approx(z) and js["p"] == pytest.approx(p)
+
+
+def test_script_hash_in_csp_matches_file():
+    html = (FRONTEND / "neuron.html").read_text(encoding="utf-8")
+    digest = base64.b64encode(hashlib.sha256((FRONTEND / "js" / "neuron.js").read_bytes()).digest()).decode()
+    assert f"script-src 'sha256-{digest}'" in html
+    assert f'integrity="sha256-{digest}"' in html
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_node_parity_file_passes():
+    subprocess.run(["node", str(FRONTEND / "js" / "neuron.test.js")], check=True)

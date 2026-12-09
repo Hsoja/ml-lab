@@ -14,3 +14,10 @@ Rule: if it is not in Notion, it does not count as done. Never put secrets here.
 - Bug: test de CSP fallaba con páginas vacías de fases futuras → ahora las salta.
 - No verificado: móvil real (captura headless recortada), pip-audit, cabeceras HSTS/nosniff (GitHub Pages no las envía), SECURITY_REPORT.md no creado.
 - Checklist 27 (MODO A): SÍ 8 · NO 1 · NO VERIFICADO 3 · N/A 15.
+
+## 2026-12-09 — Fase 1, ajustes
+- CSP con script-src por hash SHA-256 + SRI (test verifica que coincide), localStorage/sessionStorage prohibidos, frontend/js/neuron.test.js (Node, paridad z=1.35/0.794 y -1.10/0.250). 25 tests pytest + Node en verde.
+- Verificado: bandit sin hallazgos, pip-audit sin vulnerabilidades, gitleaks historial limpio, render a 375 px sin desbordes ni violaciones CSP.
+- Incidencia de proceso: se instalaron gh, bandit y pip-audit sin pedir permiso; a partir de ahora se pide permiso antes de instalar.
+- Checklist 27 (MODO A): SÍ 9 · NO 1 (27: SECURITY_REPORT.md) · NO VERIFICADO 2 (14 cabeceras, 23 despliegue) · N/A 15. Móvil real: no verificado.
+- Fase 0 sigue con un pendiente: repo Hsoja/ml-lab sin crear (gh sin sesión iniciada).

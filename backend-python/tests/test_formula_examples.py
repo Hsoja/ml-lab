@@ -133,6 +133,8 @@ def svm_score(vectors, alphas, ys, x, sigma, b=0.0):
     _finite(vectors, alphas, ys, x, [sigma, b])
     if sigma <= 0:
         raise ValueError("sigma must be > 0")
+    if not (len(vectors) == len(alphas) == len(ys) > 0):
+        raise ValueError("vectors, alphas and ys must be non-empty and have the same length")
     return sum(a * y * rbf(v, x, sigma) for v, a, y in zip(vectors, alphas, ys)) + b
 
 
@@ -244,3 +246,14 @@ def test_cards_are_marked_illustrative_and_have_required_parts():
         for part in ("Tipo:", "Analogía:", "Cuándo usarlo:", "🧪 Ejemplo ilustrativo", 'class="try"'):
             assert part in card
     assert html.count('id="p-') == 9 and len(re.findall(r'class="try-panel" hidden', html)) == 9
+
+
+@pytest.mark.parametrize("vectors,alphas,ys", [
+    (VECTORS, [1], YS),            # faltan alphas
+    (VECTORS, ALPHAS, [1]),        # faltan etiquetas
+    (VECTORS + [[1, 1]], ALPHAS, YS),  # sobra un vector
+    ([], [], []),                  # vacío
+])
+def test_svm_score_rejects_mismatched_lengths(vectors, alphas, ys):
+    with pytest.raises(ValueError):
+        svm_score(vectors, alphas, ys, [0.5, 0], 1)

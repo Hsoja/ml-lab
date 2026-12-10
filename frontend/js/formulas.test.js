@@ -71,6 +71,11 @@ const score = f.svmScore(V, [1, 1], [1, -1], [0.5, 0], 1);
 close(score, 0.5578, 1e-4); assert.equal(f.sign(score), 1);
 close(f.svmScore(V, [1, 1], [1, -1], [1, 0], 1), 0, 1e-12); assert.equal(f.sign(0), 1);
 assert.throws(() => f.svmScore(V, [1, 1], [1, -1], [0.5, 0], 0));
+// Largos distintos o vacíos: debe rechazarse (antes no se validaba)
+assert.throws(() => f.svmScore(V, [1], [1, -1], [0.5, 0], 1));
+assert.throws(() => f.svmScore(V, [1, 1], [1], [0.5, 0], 1));
+assert.throws(() => f.svmScore([...V, [1, 1]], [1, 1], [1, -1], [0.5, 0], 1));
+assert.throws(() => f.svmScore([], [], [], [0.5, 0], 1));
 
 // Validación de los controles
 assert.equal(f.validateRange(1, 0, 2, "x"), "");

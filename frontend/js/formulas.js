@@ -158,6 +158,9 @@ function svmScore(vectors, alphas, ys, x, sigma, b = 0) {
   requireNumbers(x, "x");
   requireNumbers(alphas, "α");
   requireNumbers(ys, "y");
+  if (!Array.isArray(vectors) || vectors.length !== alphas.length || alphas.length !== ys.length) {
+    throw new Error("vectores, α e y deben tener el mismo largo");
+  }
   vectors.forEach((v) => requireNumbers(v, "vector"));
   return vectors.reduce((s, v, i) => s + alphas[i] * ys[i] * rbf(v, x, sigma), b);
 }

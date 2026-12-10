@@ -27,3 +27,9 @@ Rule: if it is not in Notion, it does not count as done. Never put secrets here.
 - Verificado: git remote -v, git status limpio, 1 solo autor/committer (noreply) en 7 commits; pytest 25 OK, Node OK, bandit sin hallazgos, pip-audit sin vulnerabilidades, gitleaks historial y árbol versionado sin fugas (excluyendo .venv); sin correo, usuario de Windows ni nombre real en lo versionado.
 - No verificado: el PR borrador de la Fase 1 (gh sin sesión y la API pública no lo lista), secret scanning, push protection, Dependabot, protección de main.
 - Fase 1 sigue sin cerrar ni mergear (espera revisión en navegador y celular).
+
+## 2026-12-09 — Cierre de Fase 0 y Fase 1
+- Hecho: PR #1 mergeado a main (5017435). Fase 0 y Fase 1 cerradas. CSP script-src 'self' sin hash ni SRI, lista fija de scripts en los tests, .gitattributes eol=lf.
+- Verificado: pytest 32/32, Node OK, gitleaks sobre todo el historial sin fugas, sin correo, usuario de Windows ni nombre real en el contenido; Chrome por file:// 79 % y 25 %, 0 errores de consola, 375 px sin desborde.
+- Pendiente: el merge commit de GitHub muestra el nombre de pila real como autor (el correo es noreply); decisión del dueño. No verificado: celular real, Firefox/Safari, GitHub Pages.
+- Siguiente: Fase 2 (backend linear, logistic, knn) en feat/phase-2-formulas.

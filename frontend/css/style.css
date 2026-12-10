@@ -5,7 +5,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui
 h1 { font-size:2rem; margin:.5rem 0; }
 h2 { font-size:1.15rem; margin:.2rem 0 .6rem; }
 a { color:#1d4ed8; }
-a:focus-visible, input:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+a:focus-visible, input:focus-visible, button:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .lead { font-size:1.1rem; }
 .cards { list-style:none; padding:0; display:grid; gap:12px; grid-template-columns:1fr; }
 .card { background:var(--soft); border-radius:16px; padding:16px; }
@@ -28,3 +28,24 @@ svg { width:100%; height:auto; background:#fff; border-radius:12px; }
 .tag { font-size:.9rem; background:#fff; border-radius:8px; padding:8px; }
 @media (min-width:700px) { .cards { grid-template-columns:repeat(2,1fr); } .row { grid-template-columns:12rem 1fr 3rem 12rem; } .row input,.weight { grid-column:auto; } }
 @media (prefers-reduced-motion: reduce) { .dot { transition:none; } }
+
+/* Módulo 1: tarjetas de fórmulas */
+.grid { display:grid; gap:12px; grid-template-columns:1fr; }
+.fcard { background:var(--soft); border-radius:16px; padding:16px; min-width:0; }
+.fcard .row { grid-template-columns:1fr 3rem; }
+.fcard .row input { grid-column:1 / -1; }
+.fcard .formula { background:#fff; border-radius:8px; padding:8px; margin:.4rem 0; }
+.type { font-size:.9rem; font-weight:600; margin:0; }
+.try, .play { background:var(--blue); color:#000; border:2px solid #000; border-radius:12px; font:inherit; font-weight:600; min-height:44px; padding:8px 16px; cursor:pointer; }
+.try-panel { margin-top:12px; }
+.example { font-family:ui-monospace, Consolas, monospace; overflow-wrap:anywhere; }
+.choice { border:0; padding:0; margin:8px 0; }
+.choice label { display:inline-block; margin-right:16px; min-height:32px; }
+.steps { padding-left:1.2rem; font-family:ui-monospace, Consolas, monospace; font-size:.9rem; }
+.link { stroke:var(--blue); stroke-width:2; stroke-dasharray:4 3; }
+.ptA { fill:#fff; stroke:var(--blue); stroke-width:3; }
+.ptB { fill:#BFD7FF; stroke:#000; stroke-width:2; }
+.ptlabel { font-size:11px; font-weight:700; fill:#000; }
+.step { fill:var(--blue); stroke:#000; stroke-width:1; }
+@media (min-width:700px) { .grid { grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1000px) { .grid { grid-template-columns:repeat(3,1fr); } }

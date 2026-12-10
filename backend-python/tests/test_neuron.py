@@ -36,8 +36,6 @@ def test_invalid_bias():
 
 
 # --- Pruebas estáticas del frontend (MODO A) ---
-import base64
-import hashlib
 import json
 import re
 import shutil
@@ -61,14 +59,76 @@ def test_no_forbidden_apis(pattern):
         assert not re.search(pattern, text), f"{pattern} found in {f.name}"
 
 
-def test_pages_have_strict_csp_and_no_external_or_inline_scripts():
-    for page in FRONTEND.glob("*.html"):
+# Lista fija de scripts permitidos (rutas relativas a frontend/). Añadir uno requiere decisión explícita.
+ALLOWED_SCRIPTS = {"js/neuron.js"}
+REQUIRED_CSP = ["default-src 'none'", "script-src 'self'", "connect-src 'none'",
+                "base-uri 'none'", "form-action 'none'"]
+
+
+def _pages():
+    """Páginas con contenido (las de fases futuras siguen vacías y se saltan)."""
+    pages = {}
+    for page in sorted(FRONTEND.glob("*.html")):
         html = page.read_text(encoding="utf-8")
-        if not html.strip():  # páginas de fases futuras, aún vacías
-            continue
-        assert "default-src 'none'" in html and "unsafe-inline" not in html
-        assert not re.search(r"<script(?![^>]*\bsrc=)", html), f"inline script in {page.name}"
-        assert not re.search(r"(src|href)=\"https?:", html), f"external resource in {page.name}"
+        if html.strip():
+            pages[page.name] = html
+    return pages
+
+
+def _csp(html):
+    m = re.search(r'<meta[^>]+http-equiv="Content-Security-Policy"[^>]+content="([^"]*)"', html)
+    assert m, "página sin CSP en <meta>"
+    return m.group(1)
+
+
+def _script_tags(html):
+    return re.findall(r"<script\b([^>]*)>", html, flags=re.IGNORECASE)
+
+
+@pytest.mark.parametrize("name", sorted(_pages()))
+def test_csp_keeps_required_directives(name):
+    csp = _csp(_pages()[name])
+    directives = [d.strip() for d in csp.split(";")]
+    for required in REQUIRED_CSP:
+        assert required in directives, f"{name}: falta {required}"
+    assert "unsafe-inline" not in csp and "unsafe-eval" not in csp
+
+
+@pytest.mark.parametrize("name", sorted(_pages()))
+def test_no_inline_scripts_or_event_handlers(name):
+    html = _pages()[name]
+    for attrs in _script_tags(html):
+        assert re.search(r"\bsrc\s*=", attrs), f"{name}: script inline"
+    # <script>...</script> con contenido entre las etiquetas
+    for body in re.findall(r"<script\b[^>]*>(.*?)</script>", html, flags=re.IGNORECASE | re.DOTALL):
+        assert not body.strip(), f"{name}: script inline"
+    assert not re.search(r"<[a-z][^>]*\son[a-z]+\s*=", html, flags=re.IGNORECASE), f"{name}: manejador onclick/onload"
+    assert not re.search(r"javascript:", html, flags=re.IGNORECASE), f"{name}: URL javascript:"
+
+
+@pytest.mark.parametrize("name", sorted(_pages()))
+def test_no_external_scripts_or_resources(name):
+    html = _pages()[name]
+    for attrs in _script_tags(html):
+        m = re.search(r"\bsrc\s*=\s*[\"']([^\"']*)[\"']", attrs)
+        assert m and not re.match(r"(?i)(https?:|//|data:|blob:)", m.group(1)), f"{name}: script externo"
+    assert not re.search(r"(src|href)=\"(https?:)?//", html), f"{name}: recurso externo"
+
+
+@pytest.mark.parametrize("name", sorted(_pages()))
+def test_only_allowed_scripts(name):
+    for attrs in _script_tags(_pages()[name]):
+        m = re.search(r"\bsrc\s*=\s*[\"']([^\"']*)[\"']", attrs)
+        assert m and m.group(1) in ALLOWED_SCRIPTS, f"{name}: script no permitido {m and m.group(1)}"
+
+
+def test_csp_test_helpers_catch_bad_pages():
+    """Comprueba que las reglas fallan con páginas malas (el test no es vacío)."""
+    bad_inline = '<script>alert(1)</script>'
+    assert re.search(r"<script\b[^>]*>(.*?)</script>", bad_inline, flags=re.DOTALL).group(1).strip()
+    assert re.search(r"<[a-z][^>]*\son[a-z]+\s*=", '<button onclick="x()">', flags=re.IGNORECASE)
+    assert re.match(r"(?i)(https?:|//|data:|blob:)", "https://cdn.example/x.js")
+    assert "js/otro.js" not in ALLOWED_SCRIPTS
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
@@ -80,13 +140,6 @@ def test_js_matches_python():
     js = json.loads(out)
     z, p = neuron([0.9, 0.7, 0.2], W, B)
     assert js["z"] == pytest.approx(z) and js["p"] == pytest.approx(p)
-
-
-def test_script_hash_in_csp_matches_file():
-    html = (FRONTEND / "neuron.html").read_text(encoding="utf-8")
-    digest = base64.b64encode(hashlib.sha256((FRONTEND / "js" / "neuron.js").read_bytes()).digest()).decode()
-    assert f"script-src 'sha256-{digest}'" in html
-    assert f'integrity="sha256-{digest}"' in html
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")

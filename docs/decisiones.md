@@ -12,3 +12,4 @@
 | 2026-12-09 | Fase 2: fórmulas copiadas exactas de la sección 2 del Manual; gráfico de descenso de gradiente en SVG propio y con prefers-reduced-motion | Sin librerías externas; accesibilidad |
 | 2026-12-09 | Fase 2: el test recalcula el hash de la CSP cuando cambia formulas.js y falla si no coincide | Evita CSP rota en silencio |
 | 2026-12-09 | Fase 2 no se abre hasta "aprobado Fase 1"; luego rama feat/phase-2-formulas desde main actualizado, sin encadenar PRs | Una fase a la vez |
+| 2026-12-09 | .gitattributes en la raíz con `* text=auto eol=lf` | Con autocrlf en Windows, neuron.js quedaba en CRLF y el hash SHA-256 de la CSP/SRI (calculado sobre LF, como lo sirve GitHub Pages) no coincidía |

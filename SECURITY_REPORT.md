@@ -11,7 +11,7 @@ Date: 2026-12-09 · Branch: `feat/phase-2-formulas` (Phase 1 was merged to `main
 | Node tests | Correct | `neuron.test.js` and `formulas.test.js` pass (same expected values as the Python tests) |
 | bandit (`backend-python`, tests excluded) | Correct | 143 lines scanned, 0 issues (low, medium, high) |
 | pip-audit (`requirements.txt`) | Correct | No known vulnerabilities |
-| gitleaks, full git history (`--log-opts=--all`) | Correct | 23 commits scanned, no leaks found |
+| gitleaks, full git history (`--log-opts=--all`) | Correct | All commits existing when this report was written were scanned (24 on the final run before the push); no leaks found |
 | gitleaks, tracked files (every tracked top-level path) | Correct | No leaks found; `.venv/` is git-ignored and not tracked |
 | Manual search (password, token, api_key, secret) | Correct | No values found |
 | Search for personal data in tracked content (local user name, local paths, personal e-mail, first/last name) | Correct | No matches in file contents; see F-07 for the commit author name |

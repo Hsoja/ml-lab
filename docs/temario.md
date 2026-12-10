@@ -312,3 +312,24 @@ Diseña solo la página index.html + neuron.html. Muéstrame el boceto y la estr
 ## NOTA DE SEGURIDAD DEL PROYECTO (agregada en Fase 0)
 
 MODO A hasta la Fase 3; no apliques MODO B sin aprobación; usa ml-seguro y backend-seguro-checklist.
+
+---
+
+## MÓDULO 0 — LA NEURONA (documentado en Fase 1)
+
+**Analogía:** ¿voy al gym? Cada señal (dormí, motivación, piernas cansadas) tiene un peso; la neurona suma y decide.
+
+**Fórmula:** `z = Σ (w·x) + b` y `sigmoide(z) = 1 / (1 + e^-z)`.
+
+**Ejemplo a mano:** x = [0.9, 0.7, 0.2], w = [2.5, 2.0, -3.5], b = -1.6
+→ z = 2.25 + 1.40 - 0.70 - 1.60 = **1.35** → sigmoide = **0.794** (79 % "ir al gym").
+Con piernas = 0.9: z = -1.10 → sigmoide = **0.250** (25 % "rest day").
+
+**Código (NumPy, `backend-python/models/neuron.py`):**
+```python
+z = float(np.dot(w, x) + b)
+p = 1.0 / (1.0 + np.exp(-z))
+```
+
+**Validación:** señales entre 0 y 1, sin NaN/inf, sin vacíos, misma longitud que los pesos.
+**Tests:** `backend-python/tests/test_neuron.py` (números esperados + pruebas estáticas del frontend).

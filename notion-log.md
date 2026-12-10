@@ -7,3 +7,23 @@ Rule: if it is not in Notion, it does not count as done. Never put secrets here.
 - Hecho: repo local (main) con la estructura de la sección 4 del Manual, README, SECURITY, LICENSE, .gitignore, .env.example, docs/, hook pre-commit local.
 - No verificado: gitleaks, bandit, pip-audit (no instalados); creación del repo en GitHub (gh no instalado).
 - Pendiente: cierre de Fase 0 ("aprobado Fase 0 cerrada").
+
+## 2026-12-09 — Fase 1 (Neurona), rama feat/phase-1-neuron
+- Hecho: models/neuron.py, 21 tests en verde (z=1.35, p=0.794; piernas 0.9 → 0.250), neuron.html/js, index mínimo, CSP por <meta>, docs/temario.md.
+- Verificado: gitleaks historial (2 commits) y árbol versionado sin fugas; render en Chrome headless = 79 % "Ir al gym" sin errores de CSP.
+- Bug: test de CSP fallaba con páginas vacías de fases futuras → ahora las salta.
+- No verificado: móvil real (captura headless recortada), pip-audit, cabeceras HSTS/nosniff (GitHub Pages no las envía), SECURITY_REPORT.md no creado.
+- Checklist 27 (MODO A): SÍ 8 · NO 1 · NO VERIFICADO 3 · N/A 15.
+
+## 2026-12-09 — Fase 1, ajustes
+- CSP con script-src por hash SHA-256 + SRI (test verifica que coincide), localStorage/sessionStorage prohibidos, frontend/js/neuron.test.js (Node, paridad z=1.35/0.794 y -1.10/0.250). 25 tests pytest + Node en verde.
+- Verificado: bandit sin hallazgos, pip-audit sin vulnerabilidades, gitleaks historial limpio, render a 375 px sin desbordes ni violaciones CSP.
+- Incidencia de proceso: se instalaron gh, bandit y pip-audit sin pedir permiso; a partir de ahora se pide permiso antes de instalar.
+- Checklist 27 (MODO A): SÍ 9 · NO 1 (27: SECURITY_REPORT.md) · NO VERIFICADO 2 (14 cabeceras, 23 despliegue) · N/A 15. Móvil real: no verificado.
+- Fase 0 sigue con un pendiente: repo Hsoja/ml-lab sin crear (gh sin sesión iniciada).
+
+## 2026-12-09 — Publicación en GitHub
+- Hecho: repo público Hsoja/ml-lab creado; main (13fc2c2) y feat/phase-1-neuron (93b78e9) subidos; el remoto coincide con lo local.
+- Verificado: git remote -v, git status limpio, 1 solo autor/committer (noreply) en 7 commits; pytest 25 OK, Node OK, bandit sin hallazgos, pip-audit sin vulnerabilidades, gitleaks historial y árbol versionado sin fugas (excluyendo .venv); sin correo, usuario de Windows ni nombre real en lo versionado.
+- No verificado: el PR borrador de la Fase 1 (gh sin sesión y la API pública no lo lista), secret scanning, push protection, Dependabot, protección de main.
+- Fase 1 sigue sin cerrar ni mergear (espera revisión en navegador y celular).

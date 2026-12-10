@@ -4,7 +4,7 @@ ML Lab is a static frontend (no server, no accounts, no personal data) plus loca
 
 ## Rules
 - No secrets in the repo, notebooks, README or Notion. Use `.env` (git-ignored) and keep `.env.example` with empty values.
-- No `eval`, no `innerHTML` with data, no external scripts without SRI; strict CSP via `<meta>`.
+- No `eval`, no `innerHTML` with data, no external or inline scripts (fixed allow-list of local scripts, enforced by tests); strict CSP via `<meta>`. Reconsider SRI if an external script is ever added.
 - All user inputs are validated (range, NaN/inf, empty).
 - Data only from FRED, Bank of Canada and SEC EDGAR, over HTTPS, with citation.
 - A local pre-commit hook and gitleaks (full history) run before every commit/PR.

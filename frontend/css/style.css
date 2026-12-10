@@ -32,6 +32,8 @@ svg { width:100%; height:auto; background:#fff; border-radius:12px; }
 /* Módulo 1: tarjetas de fórmulas */
 .grid { display:grid; gap:12px; grid-template-columns:1fr; }
 .fcard { background:var(--soft); border-radius:16px; padding:16px; min-width:0; }
+.fcard .row { grid-template-columns:1fr 3rem; }
+.fcard .row input { grid-column:1 / -1; }
 .fcard .formula { background:#fff; border-radius:8px; padding:8px; margin:.4rem 0; }
 .type { font-size:.9rem; font-weight:600; margin:0; }
 .try, .play { background:var(--blue); color:#000; border:2px solid #000; border-radius:12px; font:inherit; font-weight:600; min-height:44px; padding:8px 16px; cursor:pointer; }
@@ -45,5 +47,5 @@ svg { width:100%; height:auto; background:#fff; border-radius:12px; }
 .ptB { fill:#BFD7FF; stroke:#000; stroke-width:2; }
 .ptlabel { font-size:11px; font-weight:700; fill:#000; }
 .step { fill:var(--blue); stroke:#000; stroke-width:1; }
-@media (min-width:700px) { .grid { grid-template-columns:repeat(2,1fr); } .fcard .row { grid-template-columns:12rem 1fr 3rem; } }
+@media (min-width:700px) { .grid { grid-template-columns:repeat(2,1fr); } }
 @media (min-width:1000px) { .grid { grid-template-columns:repeat(3,1fr); } }

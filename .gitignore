@@ -24,3 +24,6 @@ Thumbs.db
 .idea/
 # Data
 *.xlsx
+
+# Notas privadas: se llevan en Notion, no en el repo
+notion-log.md

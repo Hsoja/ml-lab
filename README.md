@@ -22,7 +22,7 @@ No source means `no verificado`. Verified data (✅) is always shown separately 
 The project never says "buy" or "sell": it reports probability, risk, group or anomaly according to a named model and its parameters.
 
 ## Status
-Phase 0 (setup) in progress. Modules 0–3 not started. See `docs/temario.md` (master manual), `docs/decisiones.md` and `notion-log.md`.
+Phase 0 (setup) in progress. Modules 0–3 not started. See `docs/temario.md` (master manual) and `docs/decisiones.md`.
 
 ## Security
 See [SECURITY.md](SECURITY.md).

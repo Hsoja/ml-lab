@@ -1,4 +1,6 @@
 # ML LAB — MANUAL MAESTRO
+
+> Nota: la bitácora se lleva en privado en Notion y ya no se copia a `notion-log.md`.
 ## Proyecto de Ingeniería en Software | Machine Learning que se entiende y se verifica
 
 **Versión:** V1.0 — Manual Maestro

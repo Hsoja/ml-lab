@@ -11,3 +11,9 @@ ML Lab is a static frontend (no server, no accounts, no personal data) plus loca
 
 ## Reporting a vulnerability
 Open a private security advisory on the GitHub repository (Security tab). Please do not post secrets or exploit details in public issues.
+
+## Security log
+
+Bitácora de seguridad: privada
+
+The log is private. Report vulnerabilities through a private GitHub security advisory.
